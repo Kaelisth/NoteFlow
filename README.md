@@ -40,16 +40,12 @@
 
 ```
 NoteFlow/
-├── NoteFlow.html          ← 主应用（单文件，双击即用）
-├── electron-src/
-│   ├── NoteFlow.html      ← 同上，已复制
-│   ├── main.js            ← Electron 主进程
-│   └── package.json       ← 依赖与打包配置
-├── python-src/
-│   ├── NoteFlow.html      ← 同上，已复制
-│   └── launcher.py        ← Python pywebview 启动器
+├── NoteFlow.html           ← 主应用（单文件，双击即用）
+├── NoteFlow_介绍页.html    ← 介绍页
 └── README.md
 ```
+
+这个仓库只包含上面的页面。下面的 Electron / pywebview 步骤是自己打包时的参考，仓库里没有 `electron-src` 或 `python-src`。
 
 ---
 

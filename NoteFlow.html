@@ -39,10 +39,10 @@
   body { font-family: var(--font-sans); background: var(--bg); color: var(--ink); height: 100vh; display: flex; overflow: hidden; font-size: 14px; }
 
   /* ── SIDEBAR ── */
-  #sidebar { width: 240px; min-width: 200px; max-width: 320px; background: var(--sidebar-bg); display: flex; flex-direction: column; user-select: none; position: relative; z-index: 10; }
+  #sidebar { width: 240px; min-width: 180px; max-width: 420px; background: var(--sidebar-bg); display: flex; flex-direction: column; user-select: none; position: relative; z-index: 10; }
   #sidebar-header { padding: 22px 18px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); }
   .app-logo { display: flex; align-items: center; gap: 9px; margin-bottom: 16px; }
-  .logo-icon { width: 30px; height: 30px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; color: white; font-weight: bold; box-shadow: 0 2px 8px rgba(201,125,58,0.4); }
+  .logo-icon { width: 30px; height: 30px; background: var(--accent); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 15px; color: white; font-weight: 600; font-family: var(--font-serif); }
   .app-name { font-family: var(--font-serif); font-size: 18px; font-weight: 600; color: #EDE7D9; letter-spacing: 0.3px; }
   #search-box { width: 100%; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 7px; padding: 7px 11px 7px 30px; color: var(--sidebar-text); font-size: 12.5px; font-family: var(--font-sans); outline: none; transition: border-color 0.2s, background 0.2s; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' fill='none' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7' stroke='%23C8BFB0' stroke-width='2'/%3E%3Cpath d='M20 20l-3-3' stroke='%23C8BFB0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 9px center; }
   #search-box::placeholder { color: var(--sidebar-muted); }
@@ -195,7 +195,7 @@
 <div id="sidebar">
   <div id="sidebar-header">
     <div class="app-logo">
-      <div class="logo-icon">✦</div>
+      <div class="logo-icon">N</div>
       <span class="app-name">NoteFlow</span>
     </div>
     <input id="search-box" type="text" placeholder="搜索备忘录…" oninput="filterNotes(this.value)">
@@ -345,6 +345,8 @@ const I18N = {
     noNote: '请先选择一条备忘', exportFileSuffix: '备忘',
     btnExportLabel: '导出', eoptHtml: 'HTML 文件', eoptPdf: '导出 PDF', eoptImg: '导出图片', eoptLong: '导出长图', toastGen: '正在生成…', toastDone: '已保存',
     attachLabel: n => `附件 (${n})`,
+    linkPrompt: '链接地址', linkBad: '只接受 http、https 或 mailto。', todoItem: '待办',
+    quota: '浏览器存满了。先导出备份，再删掉比较大的图片。',
   },
   en: {
     search: 'Search notes…', btnNew: '＋ New', btnExport: '↓ Export',
@@ -365,6 +367,8 @@ const I18N = {
     noNote: 'Please select a note first', exportFileSuffix: 'note',
     btnExportLabel: 'Export', eoptHtml: 'HTML File', eoptPdf: 'Export PDF', eoptImg: 'Export Image', eoptLong: 'Long Image', toastGen: 'Generating…', toastDone: 'Saved',
     attachLabel: n => `Attachments (${n})`,
+    linkPrompt: 'Link address', linkBad: 'Only http, https, or mailto links.', todoItem: 'To-do',
+    quota: 'Browser storage is full. Export a backup, then remove large images.',
   },
   ja: {
     search: 'メモを検索…', btnNew: '＋ 新規', btnExport: '↓ 書き出し',
@@ -385,6 +389,8 @@ const I18N = {
     noNote: 'メモを選択してください', exportFileSuffix: 'メモ',
     btnExportLabel: '書き出し', eoptHtml: 'HTML ファイル', eoptPdf: 'PDF 書き出し', eoptImg: '画像として保存', eoptLong: 'ロング画像', toastGen: '生成中…', toastDone: '保存完了',
     attachLabel: n => `添付ファイル (${n})`,
+    linkPrompt: 'リンク', linkBad: 'http、https、mailto のみ使えます。', todoItem: 'やること',
+    quota: '保存容量がいっぱいです。書き出してから大きな画像を消してください。',
   },
   ko: {
     search: '메모 검색…', btnNew: '＋ 새로 만들기', btnExport: '↓ 내보내기',
@@ -405,6 +411,8 @@ const I18N = {
     noNote: '메모를 먼저 선택해 주세요', exportFileSuffix: '메모',
     btnExportLabel: '내보내기', eoptHtml: 'HTML 파일', eoptPdf: 'PDF 내보내기', eoptImg: '이미지 내보내기', eoptLong: '긴 이미지', toastGen: '생성 중…', toastDone: '저장됨',
     attachLabel: n => `첨부 파일 (${n})`,
+    linkPrompt: '링크 주소', linkBad: 'http, https, mailto 만 사용할 수 있습니다.', todoItem: '할 일',
+    quota: '저장 공간이 가득 찼습니다. 백업을 보낸 다음 큰 이미지를 지우세요.',
   },
   fr: {
     search: 'Rechercher…', btnNew: '＋ Nouveau', btnExport: '↓ Exporter',
@@ -425,6 +433,8 @@ const I18N = {
     noNote: 'Sélectionnez d\'abord une note', exportFileSuffix: 'note',
     btnExportLabel: 'Exporter', eoptHtml: 'Fichier HTML', eoptPdf: 'Exporter en PDF', eoptImg: 'Exporter image', eoptLong: 'Image longue', toastGen: 'Génération…', toastDone: 'Enregistré',
     attachLabel: n => `Pièces jointes (${n})`,
+    linkPrompt: 'Adresse du lien', linkBad: 'Seuls les liens http, https ou mailto sont acceptés.', todoItem: 'À faire',
+    quota: 'Le stockage du navigateur est plein. Exportez une copie, puis retirez les grandes images.',
   }
 };
 
@@ -435,7 +445,6 @@ function applyLang() {
   const L = t();
   document.getElementById('search-box').placeholder = L.search;
   document.getElementById('btn-new').textContent = L.btnNew;
-  document.getElementById('btn-export').textContent = L.btnExport;
   document.getElementById('lang-btn').textContent = L.langBtn;
   document.getElementById('empty-title').textContent = L.emptyTitle;
   document.getElementById('empty-sub').textContent = L.emptySub;
@@ -489,7 +498,13 @@ document.addEventListener('click', e => {
 // ─────────────────────────────────────────
 // STATE
 // ─────────────────────────────────────────
-let notes = JSON.parse(localStorage.getItem('noteflow_notes') || '[]');
+let notes = [];
+try {
+  const raw = JSON.parse(localStorage.getItem('noteflow_notes') || '[]');
+  notes = Array.isArray(raw) ? raw.filter(n => n && typeof n === 'object' && n.id) : [];
+} catch (err) {
+  notes = [];
+}
 let currentId = null;
 let saveTimer = null;
 let modalCb = null;
@@ -570,17 +585,37 @@ function showEmpty() {
 
 function getNoteById(id) { return notes.find(n => n.id === id); }
 
+function editorHtml() {
+  const html = document.getElementById('editor').innerHTML;
+  if (html === '<br>' || html === '<div><br></div>') return '';
+  return html;
+}
 function saveCurrentIfDirty() {
-  if (!currentId) return;
+  if (!currentId) return false;
   const note = getNoteById(currentId);
-  if (!note) return;
-  note.content = document.getElementById('editor').innerHTML;
-  note.title = document.getElementById('title-input').value || t().defaultNoteName(1);
+  if (!note) return false;
+  const content = editorHtml();
+  const title = document.getElementById('title-input').value.trim() || t().defaultNoteName(1);
+  if (content === (note.content || '') && title === note.title) return false;
+  note.content = content;
+  note.title = title;
   note.modified = Date.now();
   saveAll();
+  return true;
 }
 
-function saveAll() { localStorage.setItem('noteflow_notes', JSON.stringify(notes)); }
+let quotaWarned = false;
+function saveAll() {
+  try {
+    localStorage.setItem('noteflow_notes', JSON.stringify(notes));
+    quotaWarned = false;
+  } catch (err) {
+    if (!quotaWarned) {
+      quotaWarned = true;
+      alert(t().quota);
+    }
+  }
+}
 
 function autoSave() {
   clearTimeout(saveTimer);
@@ -599,6 +634,10 @@ function autoSave() {
 // ─────────────────────────────────────────
 function renderList(filter) {
   const container = document.getElementById('notes-list');
+  if (filter === undefined) {
+    const box = document.getElementById('search-box');
+    filter = box ? box.value.trim() : '';
+  }
   let list = notes;
   if (filter) {
     const q = filter.toLowerCase();
@@ -632,13 +671,19 @@ function filterNotes(q) { renderList(q); }
 // ─────────────────────────────────────────
 // STATS
 // ─────────────────────────────────────────
+function countWords(text) {
+  const cjk = (text.match(/[\u3400-\u9fff\uf900-\ufaff]/g) || []).length;
+  const rest = text.replace(/[\u3400-\u9fff\uf900-\ufaff]/g, ' ').trim();
+  const words = rest ? rest.split(/\s+/).filter(Boolean).length : 0;
+  return cjk + words;
+}
 function updateStats() {
   const text = document.getElementById('editor').innerText || '';
   const chars = text.replace(/\s/g,'').length;
-  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const words = countWords(text);
   const paras = (text.match(/\n\n/g)||[]).length + (text.trim() ? 1 : 0);
   const lines = text.split('\n').filter(l => l.trim()).length;
-  const readSec = Math.max(1, Math.round(words / 4));
+  const readSec = words ? Math.max(1, Math.round(words / 3.5)) : 0;
   document.getElementById('st-chars').textContent = chars;
   document.getElementById('st-words').textContent = words;
   document.getElementById('st-paras').textContent = paras;
@@ -648,7 +693,7 @@ function updateStats() {
 
 function onTitleChange() {
   const note = getNoteById(currentId);
-  if (note) note.title = document.getElementById('title-input').value || 'Untitled';
+  if (note) note.title = document.getElementById('title-input').value;
   autoSave();
 }
 
@@ -676,7 +721,7 @@ document.addEventListener('DOMContentLoaded', () => {
   resizer.addEventListener('mousedown', e => {
     startX = e.clientX; startW = sidebar.offsetWidth;
     resizer.classList.add('dragging');
-    const onMove = e2 => { sidebar.style.width = Math.min(400, Math.max(180, startW + e2.clientX - startX)) + 'px'; };
+    const onMove = e2 => { sidebar.style.width = Math.min(420, Math.max(180, startW + e2.clientX - startX)) + 'px'; };
     const onUp = () => { resizer.classList.remove('dragging'); document.removeEventListener('mousemove', onMove); document.removeEventListener('mouseup', onUp); };
     document.addEventListener('mousemove', onMove);
     document.addEventListener('mouseup', onUp);
@@ -699,7 +744,8 @@ function insertHeading(tag) {
 }
 function insertCode() {
   const sel = window.getSelection().toString();
-  document.execCommand('insertHTML', false, sel ? `<code>${sel}</code>` : '<pre><code>// code here</code></pre>');
+  document.getElementById('editor').focus();
+  document.execCommand('insertHTML', false, sel ? `<code>${escHtml(sel)}</code>` : '<pre><code>\n</code></pre>');
   autoSave();
 }
 function insertTable() {
@@ -707,15 +753,21 @@ function insertTable() {
   autoSave();
 }
 function insertLink() {
-  const url = prompt('URL:', 'https://');
-  if (url) {
-    const text = window.getSelection().toString() || url;
-    document.execCommand('insertHTML', false, `<a href="${url}" target="_blank">${text}</a>`);
+  const url = prompt(t().linkPrompt, 'https://');
+  if (!url) return;
+  const trimmed = url.trim();
+  if (!/^https?:\/\//i.test(trimmed) && !/^mailto:/i.test(trimmed)) {
+    alert(t().linkBad);
+    return;
   }
+  const text = window.getSelection().toString() || trimmed;
+  document.getElementById('editor').focus();
+  document.execCommand('insertHTML', false, `<a href="${escHtml(trimmed)}" target="_blank" rel="noopener noreferrer">${escHtml(text)}</a>`);
   autoSave();
 }
 function insertCheckbox() {
-  document.execCommand('insertHTML', false, `<div><input type="checkbox"> <span contenteditable="true">待办事项</span></div>`);
+  document.getElementById('editor').focus();
+  document.execCommand('insertHTML', false, `<div><input type="checkbox"> ${escHtml(t().todoItem)}</div>`);
   autoSave();
 }
 
@@ -830,6 +882,7 @@ function hideToast() { document.getElementById('export-toast').classList.remove(
 function exportHTML() {
   closeExportMenu();
   if (!currentId) { alert(t().noNote); return; }
+  saveCurrentIfDirty();
   const note = getNoteById(currentId);
   const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escHtml(note.title)}</title>
   <style>body{font-family:Georgia,serif;max-width:700px;margin:40px auto;padding:0 20px;line-height:1.8;color:#2a2420}h1{font-size:2em;margin-bottom:8px}img{max-width:100%}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:8px}blockquote{border-left:3px solid #c97d3a;padding-left:16px;color:#5a5048;font-style:italic}code{background:#f5f0e8;border-radius:3px;padding:1px 4px;font-family:monospace}pre{background:#2c2825;color:#e0d8cc;border-radius:8px;padding:14px 16px;overflow-x:auto}</style>
@@ -845,6 +898,7 @@ function exportHTML() {
 function exportPDF() {
   closeExportMenu();
   if (!currentId) { alert(t().noNote); return; }
+  saveCurrentIfDirty();
   window.print();
 }
 
@@ -854,6 +908,7 @@ function exportImage(mode) {
   if (!currentId) { alert(t().noNote); return; }
   showToast(t().toastGen);
 
+  saveCurrentIfDirty();
   const note = getNoteById(currentId);
 
   // Build a self-contained, styled HTML snapshot of the note
@@ -861,16 +916,18 @@ function exportImage(mode) {
   const titleText = escHtml(document.getElementById('title-input').value || note.title);
   const dateText  = fmtDate(note.created);
   // Inline image sources already base64; strip onclick/interactive attrs for clean render
-  const bodyHtml  = (note.content || '')
+  const bodyHtml  = (editorHtml() || note.content || '')
     .replace(/onclick="[^"]*"/g, '')
     .replace(/contenteditable="[^"]*"/g, '');
 
   const PAD = 48;
   const wrap = document.getElementById('editor-wrap');
+  const editor = document.getElementById('editor');
   const W    = wrap.clientWidth  || 760;
-  const H    = mode === 'long' ? wrap.scrollHeight + PAD * 2
+  const contentH = Math.max(wrap.scrollHeight, editor.scrollHeight + 120);
+  const H    = mode === 'long' ? contentH + PAD * 2
                                 : wrap.clientHeight + PAD * 2;
-  const SCALE = 2;   // retina
+  const SCALE = H * 2 > 16000 ? 1 : 2;
 
   // Inline CSS – no external fonts, graceful serif fallback
   const css = `
@@ -924,6 +981,12 @@ function exportImage(mode) {
   } catch (encErr) {
     hideToast();
     openFallbackWindow(note, titleText, dateText, bodyHtml, css, W, H);
+    return;
+  }
+
+  if (H > 16000 || W * SCALE > 16000 || H * SCALE > 16000) {
+    hideToast();
+    openFallbackWindow(note, titleText, dateText, bodyHtml, css, W, Math.min(H, 900));
     return;
   }
 
